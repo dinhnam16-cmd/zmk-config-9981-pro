@@ -33,7 +33,42 @@
             bindings = <&mkp LCLK>, <&bt BT_CLR>;
         };
     };
+behaviors {
+        td_sym: tap_dance_sym {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&sl SYM>, <&to SYM>;
+        };
+    };
 
+    behaviors {
+        sym_hold: behavior_sym_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+            bindings = <&mo &td_sym>;
+        };
+    };
+    behaviors {
+        td_ctrl_caps: tap_dance_ctrl_caps {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&sk LCTRL>, <&kp CAPS>;
+        };
+    };
+
+    behaviors {
+        ctrl_hold: behavior_ctrl_hold {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+            bindings = <&kp &td_ctrl_caps>;
+        };
+    };
     behaviors {
         td_boot_out: td_boot_out {
             compatible = "zmk,behavior-tap-dance";
@@ -51,7 +86,14 @@
             bindings = <&kp SEMI>, <&to SYM>;
         };
     };
-
+    behaviors {
+        td_space_dot: tap_dance_space_dot {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&kp SPACE>, <&kp DOT>;
+        };
+    };
     behaviors {
         tdc_to_MEDIA: td_mute_to_layer {
             compatible = "zmk,behavior-tap-dance";
@@ -109,8 +151,8 @@
     &kp CLCK                &kp LGUI                            &mkp LCLK                          &mt ESC K_BACK                    &mt F4 TAB
     &kp Q        &kp W      &kp E       &kp R     &kp T         &kp Y             &kp U            &kp I            &kp O            &kp P
     &kp A        &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &kp BSPC
-    &sl_mo 1 1   &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &tdc_to_SYM      &kp ENTER
-    &sk_kp LCTRL  LCTRL     &kp LALT                            &kp SPACE                          &kp LSHFT                         &sl_mo 2 2
+   &sym_hold SYM 0   &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &tdc_to_SYM      &kp ENTER
+       &ctrl_hold LCTRL 0  &kp LALT                            &td_space_dot                        &kp LSHFT                         &sl_mo 2 2
             >;
         };
 
