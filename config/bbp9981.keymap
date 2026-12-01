@@ -49,7 +49,14 @@ behaviors {
             bindings = <&sl_mo 1 1>, <&to SYM>;
         };
     };
-
+    behaviors {
+        bspc_del: backspace_delete {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp DEL>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+    };
     behaviors {
         sym_hold: behavior_sym_hold {
             compatible = "zmk,behavior-hold-tap";
@@ -165,9 +172,9 @@ behaviors {
                  &mkp LCLK                                                                                          &mkp RCLK
     &kp CLCK                &kp LGUI                            &mkp LCLK                          &mt ESC K_BACK                    &mt F4 TAB
     &kp Q        &kp W      &kp E       &kp R     &kp T         &kp Y             &kp U            &kp I            &kp O            &kp P
-    &kp A        &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &kp BSPC
+    &kp A        &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &bspc_del
     &td_sym      &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &tdc_to_SYM      &kp ENTER
-    &td_shift_caps  &kp LALT                            &td_space_dot                      &sk_kp LCTRL LCTRL                &sl_mo 2 2
+    &td_shift_caps  &kp LALT                            &td_space_dot                      &sl_mo 2 4                        &sk_kp LCTRL LCTRL
             >;
         };
 
@@ -180,7 +187,7 @@ behaviors {
     &kp HASH     &kp N1     &kp N2      &kp N3    &mt LBKT LPAR &mt RBKT RPAR     &kp UNDER        &kp MINUS        &kp PLUS         &kp AT
     &kp STAR     &kp N4     &kp N5      &kp N6    &kp SLASH     &kp COLON         &kp SEMI         &kp APOS         &kp DQT          &kp DEL
     &to DEFAULT  &kp N7     &kp N8      &kp N9    &kp QMARK     &kp EXCL          &kp COMMA        &kp DOT          &tdc_to_MEDIA    &kp ENTER
-    &kp LSHFT               &kp N0                              &kp SPACE                          &kp LCTRL                       &sl_mo 2 2
+    &kp LSHFT               &kp N0                              &kp SPACE                          &sl_mo 2 4                      &kp LCTRL
             >;
         };
 
@@ -205,6 +212,17 @@ behaviors {
     &none        &none     &none       &none      &none        &none         &none           &none           &none            &none
     &none        &none     &none       &none      &none        &none         &none           &none           &to DEFAULT      &none
     &none                  &none                               &none                         &to DEFAULT                      &to DEFAULT
+            >;
+        };       
+        symbol_layer {
+
+            bindings = <
+                 &trans                                                                                             &trans
+    &trans                  &trans                              &trans                             &trans                            &trans
+    &kp TILDE    &kp GRAVE  &kp LBRC    &kp RBRC  &kp LBKT      &kp RBKT          &kp LT           &kp GT           &kp CARET        &kp PRCNT
+    &kp EQUAL    &none      &none       &none     &kp BSLH      &kp PIPE          &kp AMPS         &none            &none            &kp BSPC
+    &to DEFAULT  &none      &none       &none     &none         &none             &none            &none            &kp DLLR         &kp ENTER
+    &trans                  &trans                              &trans                             &trans                            &trans
             >;
         };
     };
