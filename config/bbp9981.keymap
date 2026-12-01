@@ -126,6 +126,15 @@ behaviors {
         };
     };
     behaviors {
+        call_lt: behavior_call_lt {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo &kp>;
+        };
+    };
+    behaviors {
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -170,7 +179,7 @@ behaviors {
 //        -----------------------------------------------------------------------------------------------------------------
 
                  &mkp LCLK                                                                                          &mkp RCLK
-    &kp CLCK                &kp LGUI                            &mkp LCLK                          &mt ESC K_BACK                    &mt F4 TAB
+    &call_lt 5 CLCK         &kp LGUI                            &mkp LCLK                          &mt ESC K_BACK                    &mt F4 TAB
     &kp Q        &kp W      &kp E       &kp R     &kp T         &kp Y             &kp U            &kp I            &kp O            &kp P
     &kp A        &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &bspc_del
     &td_sym      &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &tdc_to_SYM      &kp ENTER
@@ -222,6 +231,17 @@ behaviors {
     &kp TILDE    &kp GRAVE  &kp LBRC    &kp RBRC  &kp LBKT      &kp RBKT          &kp LT           &kp GT           &kp CARET        &kp PRCNT
     &kp EQUAL    &none      &none       &none     &kp BSLH      &kp PIPE          &kp AMPS         &none            &none            &kp BSPC
     &to DEFAULT  &none      &none       &none     &none         &none             &none            &none            &kp DLLR         &kp ENTER
+    &trans                  &trans                              &trans                             &trans                            &trans
+            >;
+        };
+        tab_layer {
+
+            bindings = <
+                 &trans                                                                                             &trans
+    &trans                  &trans                              &trans                             &trans                            &trans
+    &trans       &trans     &trans      &trans    &trans        &trans            &trans           &trans           &trans           &kp LC(LS(TAB))
+    &trans       &trans     &trans      &trans    &trans        &trans            &trans           &trans           &trans           &trans
+    &trans       &trans     &trans      &trans    &trans        &trans            &kp LC(TAB)      &trans           &trans           &trans
     &trans                  &trans                              &trans                             &trans                            &trans
             >;
         };
