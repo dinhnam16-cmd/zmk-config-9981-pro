@@ -37,7 +37,7 @@
         td0: tap_dance_0 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <200>;
             bindings = <&mkp LCLK>, <&bt BT_CLR>;
         };
     };
@@ -88,7 +88,7 @@ behaviors {
         td_boot_out: td_boot_out {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <200>;
             bindings = <&bootloader>, <&out OUT_TOG>;
         };
     };
@@ -97,7 +97,7 @@ behaviors {
         tdc_to_SYM: td_comma_to_layer {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <200>;
             bindings = <&kp SEMI>, <&to SYM>;
         };
     };
@@ -113,7 +113,7 @@ behaviors {
         tdc_to_MEDIA: td_mute_to_layer {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <200>;
             bindings = <&kp C_MUTE>, <&to MEDIA>;
         };
     };
@@ -138,7 +138,7 @@ behaviors {
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <400>;
+            tapping-term-ms = <200>;
             bindings = <&kp &kp>;
         };
     };
@@ -148,7 +148,7 @@ behaviors {
         compatible = "zmk,behavior-hold-tap";
         #binding-cells = <2>;
         flavor = "hold-preferred";      /* 单击优先 */
-        tapping-term-ms = <450>;       /* 长按阈值 */
+        tapping-term-ms = <230>;       /* 长按阈值 */
         bindings = <&mo &sl>;          /* hold=MO, tap=SL */
         };
     };
@@ -158,7 +158,7 @@ behaviors {
         compatible = "zmk,behavior-hold-tap";
         #binding-cells = <2>;
         flavor = "hold-preferred";
-        tapping-term-ms = <450>;
+        tapping-term-ms = <230>;
         bindings = <&kp &sk>;          /* hold=kp, tap=sticky key */
         };
     };
