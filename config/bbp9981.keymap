@@ -21,10 +21,10 @@
 #define SL_MO(layer) &sl_mo layer layer //tap -> sticky layer, hold -> momentary layer
 
 &sl {
-    release-after-ms = <3000>;
+    release-after-ms = <300>;
     };
 &sk {
-    release-after-ms = <3000>;
+    release-after-ms = <300>;
 };
 / {    macros {
         dot_space: macro_dot_space {
@@ -121,7 +121,7 @@ behaviors {
         td_shift_caps: tap_dance_shift_caps {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
-            tapping-term-ms = <250>;
+            tapping-term-ms = <200>;
             bindings = <&sk_kp LSHFT LSHFT>, <&kp CAPS>;
         };
     };
@@ -143,15 +143,16 @@ behaviors {
         };
     };
 
-    behaviors {
+  behaviors {
     sl_mo: behavior_sl_mo {
         compatible = "zmk,behavior-hold-tap";
         #binding-cells = <2>;
-        flavor = "hold-preferred";      /* 单击优先 */
-        tapping-term-ms = <230>;       /* 长按阈值 */
-        bindings = <&mo &sl>;          /* hold=MO, tap=SL */
-        };
+        flavor = "hold-preferred";
+        tapping-term-ms = <200>;
+        quick-tap-ms = <0>;
+        bindings = <&mo &sl>;
     };
+};
 
     behaviors {
     sk_kp: behavior_sk_kp {
