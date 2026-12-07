@@ -173,15 +173,22 @@ behaviors {
         bindings = <&kp &sk>;          /* hold=kp, tap=sticky key */
         };
     };
-  combos {
+    combos {
         compatible = "zmk,combos";
-        combo_lock_layer2 {
-            timeout-ms = <50>;
-            key-positions = <27 37>;
+        combo_next {
+            timeout-ms = <100>;
+            key-positions = <3 33>;
             layers = <0>;
-            bindings = <&to 2>;
+            bindings = <&kp C_NEXT>;
+        };
+        combo_prev {
+            timeout-ms = <100>;
+            key-positions = <3 16>;
+            layers = <0>;
+            bindings = <&kp C_PREV>;
         };
     };
+
     keymap {
         compatible = "zmk,keymap";
 
