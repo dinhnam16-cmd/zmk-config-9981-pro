@@ -21,7 +21,7 @@
 #define SL_MO(layer) &sl_mo layer layer //tap -> sticky layer, hold -> momentary layer
 
 &sl {
-    release-after-ms = <3000>;
+    release-after-ms = <1500>;
     };
 &sk {
     release-after-ms = <3000>;
@@ -150,7 +150,7 @@ behaviors {
         compatible = "zmk,behavior-hold-tap";
         #binding-cells = <2>;
         flavor = "hold-preferred";
-        tapping-term-ms = <200>;
+        tapping-term-ms = <150>;
         quick-tap-ms = <0>;
         bindings = <&mo &sl>;
     };
