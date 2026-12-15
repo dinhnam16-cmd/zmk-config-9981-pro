@@ -21,10 +21,10 @@
 #define SL_MO(layer) &sl_mo layer layer //tap -> sticky layer, hold -> momentary layer
 
 &sl {
-    release-after-ms = <1500>;
+    release-after-ms = <3000>;
     };
 &sk {
-    release-after-ms = <3000>;
+    release-after-ms = <4000>;
 };
     
 / {    macros {
@@ -94,7 +94,14 @@ behaviors {
             bindings = <&bootloader>, <&out OUT_TOG>;
         };
     };
-
+behaviors {
+        td_ctrl_l2: tap_dance_ctrl_l2 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&sk_kp LCTRL LCTRL>, <&to UPPER>;
+        };
+    };
     behaviors {
         tdc_to_SYM: td_comma_to_layer {
             compatible = "zmk,behavior-tap-dance";
@@ -201,7 +208,7 @@ behaviors {
     &kp Q        &kp W      &kp E       &kp R     &kp T         &kp Y             &kp U            &kp I            &kp O            &kp P
     &kp A        &kp S      &kp D       &kp F     &kp G         &kp H             &kp J            &kp K            &kp L            &bspc_del
   &mo SYM        &kp Z      &kp X       &kp C     &kp V         &kp B             &kp N            &kp M            &kp DLLR         &kp ENTER
-    &sk_kp LSHFT LSHFT  &kp LALT   &td_space_dot   &sl_mo 2 4   &sk_kp LCTRL LCTRL
+    &td_shift_caps  &kp LALT                            &kp SPACE                          &sl_mo 2 4                        &td_ctrl_l2
             >;
         };
 
@@ -249,7 +256,7 @@ behaviors {
     &kp TILDE    &kp GRAVE  &kp LBRC    &kp RBRC  &kp LBKT      &kp RBKT          &kp LT           &kp GT           &kp CARET        &kp PRCNT
     &kp EQUAL    &none      &none       &none     &kp BSLH      &kp PIPE          &kp AMPS         &none            &none            &kp BSPC
     &to DEFAULT  &none      &none       &none     &none         &none             &none            &none            &kp DLLR         &kp ENTER
-    &trans                  &trans                              &trans                             &trans                            &trans
+&trans                  &trans                              &trans                             &to DEFAULT                       &trans
             >;
         };
         tab_layer {
