@@ -37,14 +37,7 @@
         };
     };
     
-behaviors {
-        td_sym: tap_dance_sym {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <250>;
-            bindings = <&sl_mo 1 1>, <&to SYM>;
-        };
-    };
+
     behaviors {
         bspc_del: backspace_delete {
             compatible = "zmk,behavior-mod-morph";
@@ -53,33 +46,9 @@ behaviors {
             mods = <(MOD_LSFT|MOD_RSFT)>;
         };
     };
-    behaviors {
-        sym_hold: behavior_sym_hold {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <250>;
-            bindings = <&mo &td_sym>;
-        };
-    };
-    behaviors {
-        td_ctrl_caps: tap_dance_ctrl_caps {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <250>;
-            bindings = <&sk_kp LCTRL LCTRL>, <&kp CAPS>;
-        };
-    };
-
-    behaviors {
-        ctrl_hold: behavior_ctrl_hold {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <250>;
-            bindings = <&kp &td_ctrl_caps>;
-        };
-    };
+    
+    
+  
     behaviors {
         td_boot_out: td_boot_out {
             compatible = "zmk,behavior-tap-dance";
@@ -96,14 +65,7 @@ behaviors {
             bindings = <&sk_kp LCTRL LCTRL>, <&to SYM>;
         };
     };
-    behaviors {
-        tdc_to_SYM: td_comma_to_layer {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&kp SEMI>, <&to SYM>;
-        };
-    };
+
     
     behaviors {
         tdc_to_MEDIA: td_mute_to_layer {
