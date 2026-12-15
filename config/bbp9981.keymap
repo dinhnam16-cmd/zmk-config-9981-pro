@@ -104,14 +104,7 @@ behaviors {
             bindings = <&kp SEMI>, <&to SYM>;
         };
     };
-    behaviors {
-        td_space_dot: tap_dance_space_dot {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&kp SPACE>, <&dot_space>;
-        };
-    };
+    
     behaviors {
         tdc_to_MEDIA: td_mute_to_layer {
             compatible = "zmk,behavior-tap-dance";
@@ -228,6 +221,7 @@ behaviors {
     &to DEFAULT   &none      &none       &rgb_ug RGB_BRD &bl BL_DEC        &rgb_ug RGB_TOG  &bl BL_INC       &rgb_ug RGB_BRI &td_boot_out     &kp ENTER
         &to DEFAULT             &kp LALT                                      &kp C_PP                        &kp LCTRL                      &to DEFAULT
             >;
+         };
         media_layer {
 
             bindings = <
